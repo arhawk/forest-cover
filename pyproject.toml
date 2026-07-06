@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forest-cover-demo"
+version = "0.1.0"
+description = "An interview-style Forest Cover prediction demo with CLI and Streamlit UI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+app = [
+  "streamlit>=1.35",
+]
+ml = [
+  "numpy>=1.26",
+  "scikit-learn>=1.5",
+  "joblib>=1.4",
+  "xgboost>=2.1",
+]
+
+[project.scripts]
+forest-cover-demo = "forest_cover_demo.cli:main"
+forest-cover-train = "forest_cover_demo.training:main"
+forest-cover-evaluate = "forest_cover_demo.evaluation:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
